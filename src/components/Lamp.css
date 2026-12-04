@@ -1,0 +1,233 @@
+.lampStage {
+  --lampColor: #20d9ff;
+  --bulbColor: #9af0ff;
+  --lampAimAngle: -21deg;
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.lampStage[data-color="cyan"] {
+  --lampColor: #20d9ff;
+  --bulbColor: #9af0ff;
+}
+
+.lampStage[data-color="pink"] {
+  --lampColor: #ff4fc8;
+  --bulbColor: #ffb0e9;
+}
+
+.lampStage[data-color="green"] {
+  --lampColor: #45f0a0;
+  --bulbColor: #b4ffd7;
+}
+
+.lampStage[data-color="amber"] {
+  --lampColor: #ffbd59;
+  --bulbColor: #ffe0a0;
+}
+
+.lampArtwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.28));
+}
+
+.lampAmbient,
+.lampBeam {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.lampIsOn .lampAmbient {
+  opacity: 0.95;
+  animation: ambientBreath 5s ease-in-out infinite alternate;
+}
+
+.lampBeamGroup {
+  transform-box: view-box;
+  transform-origin: 115px 151px;
+  transform: rotate(0deg);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lampIsOn .lampBeamGroup {
+  transform: rotate(var(--lampAimAngle));
+}
+
+.lampIsOn .lampBeam {
+  opacity: 1;
+  animation: beamAppear 1.05s ease both;
+}
+
+.bulbGlow {
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+.lampIsOn .bulbGlow {
+  opacity: 0.95;
+  animation: bulbIlluminate 0.9s ease both;
+}
+
+.lampHead {
+  transform-box: view-box;
+  transform-origin: 115px 151px;
+  transform: rotate(0deg);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lampIsOn .lampHead {
+  transform: rotate(var(--lampAimAngle));
+}
+
+.lampTouch {
+  position: absolute;
+  left: 50%;
+  top: 85%;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.touchRing {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(225, 237, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(13, 27, 48, 0.82);
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.25s ease;
+}
+
+.touchCore {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #a9b8ca;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.25s ease;
+}
+
+.lampIsOn .touchRing {
+  border-color: var(--lampColor);
+  box-shadow:
+    0 0 17px var(--lampColor),
+    inset 0 0 8px var(--lampColor);
+  animation: touchPulse 2.8s ease-in-out infinite;
+}
+
+.lampIsOn .touchCore {
+  background: var(--lampColor);
+  box-shadow: 0 0 14px var(--lampColor);
+}
+
+.lampTouch:hover .touchCore {
+  transform: scale(1.18);
+}
+
+.lampTouch:active .touchRing {
+  transform: scale(0.9);
+}
+
+.lampTouch:active .touchCore {
+  transform: scale(0.82);
+}
+
+.lampTouch:focus-visible {
+  outline: 2px solid var(--lampColor);
+  outline-offset: 5px;
+}
+
+.lampHint {
+  position: absolute;
+  top: calc(85% + 29px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #8d9bb0;
+  font-family: var(--fontBody);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0.78;
+  pointer-events: none;
+  transition: color 0.4s ease, opacity 0.4s ease;
+}
+
+.lampIsOn .lampHint {
+  color: var(--lampColor);
+  opacity: 0.95;
+}
+
+@keyframes ambientBreath {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+@keyframes beamAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bulbIlluminate {
+  from { opacity: 0; }
+  to { opacity: 0.95; }
+}
+
+@keyframes touchPulse {
+  0%, 100% { box-shadow: 0 0 12px var(--lampColor), inset 0 0 6px var(--lampColor); }
+  50% { box-shadow: 0 0 20px var(--lampColor), inset 0 0 10px var(--lampColor); }
+}
+
+@media (max-width: 600px) {
+  .lampStage { max-width: 300px; }
+  .lampTouch { width: 33px; height: 33px; }
+  .lampHint { font-size: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lampIsOn .lampAmbient,
+  .lampIsOn .lampBeam,
+  .lampIsOn .bulbGlow,
+  .lampIsOn .touchRing {
+    animation: none !important;
+  }
+
+  .lampHead,
+  .lampBeamGroup,
+  .lampAmbient,
+  .lampBeam,
+  .bulbGlow,
+  .touchCore,
+  .touchRing {
+    transition-duration: 0.01ms !important;
+  }
+}

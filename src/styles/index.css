@@ -1,0 +1,287 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #f5f7fc;
+  background: #080e1b;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #1266e8;
+  --secondary: #24c8f0;
+  --silver: #c5cedb;
+  --bgMain: #080e1b;
+  --bgPanel: #17233b;
+  --white: #f5f7fc;
+  --textMuted: #929db1;
+  --borderColor: rgba(197, 206, 219, 0.14);
+  --fontHeading: "Poppins", sans-serif;
+  --fontBody: "Inter", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  min-width: 320px;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bgMain);
+  color: var(--white);
+  font-family: var(--fontBody);
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+#root { min-height: 100vh; width: 100%; }
+
+::selection { background: var(--primary); color: white; }
+
+/* Main lighting scene */
+
+.appShell {
+  --sceneColor: 32, 217, 255;
+  --sceneHex: #20d9ff;
+
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 34px 24px;
+  isolation: isolate;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 18% 48%, rgba(var(--sceneColor), 0.075), transparent 36%),
+    radial-gradient(ellipse at 82% 52%, rgba(var(--sceneColor), 0.045), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(18, 102, 232, 0.08), transparent 48%),
+    #080e1b;
+}
+
+.appShell[data-light-color="cyan"] { --sceneColor: 32, 217, 255; --sceneHex: #20d9ff; }
+.appShell[data-light-color="pink"] { --sceneColor: 255, 79, 200; --sceneHex: #ff4fc8; }
+.appShell[data-light-color="green"] { --sceneColor: 69, 240, 160; --sceneHex: #45f0a0; }
+.appShell[data-light-color="amber"] { --sceneColor: 255, 189, 89; --sceneHex: #ffbd59; }
+
+.sceneWash,
+.directionalSpill {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 1.15s ease,
+    transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sceneWash {
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    rgba(var(--sceneColor), 0.055),
+    transparent 38%,
+    rgba(var(--sceneColor), 0.09)
+  );
+}
+
+.directionalSpill {
+  width: min(78vw, 1100px);
+  height: min(76vh, 820px);
+  left: 42%;
+  top: 50%;
+  transform: translate(3%, -50%) scale(0.82);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 58% 50%,
+    rgba(var(--sceneColor), 0.18) 0%,
+    rgba(var(--sceneColor), 0.075) 34%,
+    rgba(var(--sceneColor), 0.025) 56%,
+    transparent 76%
+  );
+  filter: blur(38px);
+}
+
+.appShell[data-light="on"] .sceneWash,
+.appShell[data-light="on"] .directionalSpill {
+  opacity: 1;
+}
+
+.appShell[data-light="on"] .directionalSpill {
+  transform: translate(0, -50%) scale(1);
+}
+
+.mainLayout {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1200px);
+  min-height: calc(100svh - 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 54px);
+}
+
+.visualSection {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.visualGlow {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(var(--sceneColor), 0.12);
+  filter: blur(95px);
+  opacity: 0.2;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.ambientLight {
+  position: absolute;
+  z-index: 0;
+  width: 115%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--sceneColor), 0.23),
+    rgba(var(--sceneColor), 0.07) 38%,
+    transparent 70%
+  );
+  filter: blur(35px);
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 1.1s ease,
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.appShell[data-light="on"] .ambientLight {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.appShell[data-light="on"] .visualGlow { opacity: 0.9; }
+
+.visualSection .lampStage { z-index: 1; }
+
+.visualCaption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 24px;
+  color: var(--textMuted);
+  font-size: 12px;
+  text-align: center;
+  transition: color 0.5s ease;
+}
+
+.captionDot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #718096;
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.appShell[data-light="on"] .captionDot {
+  background: var(--sceneHex);
+  box-shadow: 0 0 13px var(--sceneHex);
+}
+
+.authSection {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.authSection .authPanel { width: 100%; }
+
+.appShell[data-light="on"] .authPanel {
+  border-color: rgba(var(--sceneColor), 0.34);
+  box-shadow:
+    0 28px 85px rgba(0, 0, 0, 0.36),
+    0 0 52px rgba(var(--sceneColor), 0.105),
+    0 0 110px rgba(var(--sceneColor), 0.045),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Tablet and compact layouts */
+
+@media (max-width: 900px) {
+  .appShell { padding: 38px 22px; }
+
+  .mainLayout {
+    width: min(100%, 620px);
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .visualSection .lampStage { max-width: 310px; }
+  .authSection { max-width: 530px; margin: 0 auto; }
+  .ambientLight { width: 85%; }
+
+  .directionalSpill {
+    width: 100%;
+    height: 65%;
+    left: 0;
+    top: 56%;
+  }
+}
+
+@media (max-width: 600px) {
+  .appShell { padding: 24px 15px 30px; }
+  .mainLayout { gap: 12px; }
+  .visualSection .lampStage { max-width: 235px; }
+  .visualCaption { font-size: 10px; }
+  .authSection { width: 100%; }
+  .directionalSpill { width: 120%; left: -10%; }
+}
+
+/* Short desktop screens */
+
+@media (max-height: 760px) and (min-width: 901px) {
+  .appShell { padding-top: 20px; padding-bottom: 20px; }
+  .mainLayout { min-height: calc(100svh - 40px); }
+  .visualSection .lampStage { max-width: 365px; }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
